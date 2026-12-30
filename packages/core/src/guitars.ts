@@ -9,7 +9,7 @@ export type Guitar = {
   nutMm: number | null
   scaleMm: number | null
   sourceUrl: string | null
-  /** API가 준 언급 수. 못 받았거나 응답에 없는 기타면 null. */
+  /** API가 준 언급 수. 못 받았으면 null. */
   mentions: { count: number; trials: number } | null
 }
 
@@ -19,45 +19,48 @@ export function isPlayable(guitar: Guitar): guitar is PlayableGuitar {
   return guitar.nutMm !== null && guitar.scaleMm !== null
 }
 
-export type CatalogLink = { entry: CatalogEntry; by: 'id' | 'alias' }
+export type CatalogLink = { entry: CatalogEntry; by: 'slug' | 'name' }
 
-/** GenRank 기타를 치수 표와 연결한다. ID가 먼저고, 표에 ID가 비어 있을 때만 이름을 본다. */
+/** GenRank 기타를 치수 표와 연결한다. */
 export function linkToCatalog(
-  entity: Pick<EntityMentions, 'id' | 'name'>,
+  entity: Pick<EntityMentions, 'slug' | 'name'>,
   catalog: CatalogEntry[] = CATALOG,
 ): CatalogLink | null {
-  const byId = catalog.find((entry) => entry.genrankId === entity.id)
-  if (byId) return { entry: byId, by: 'id' }
-  const byAlias = catalog.find(
-    (entry) => entry.genrankId === null && entry.aliases.includes(entity.name),
-  )
-  return byAlias ? { entry: byAlias, by: 'alias' } : null
+  const { slug, name } = entity
+  const bySlug = catalog.find((entry) => slug !== null && entry.genrankSlugs.includes(slug))
+  if (bySlug) return { entry: bySlug, by: 'slug' }
+  const byName = catalog.find((entry) => entry.genrankName === name)
+  return byName ? { entry: byName, by: 'name' } : null
 }
 
+const TOP = 10
+
 /**
- * 화면에 보일 기타 목록. 언급 수 순으로 놓고, 응답에 없지만 잡아 볼 수 있는 기타를 뒤에 붙인다.
- * 치수를 모르는 기타도 빼지 않는다.
+ * 화면에 보일 기타 목록. 언급 수 순으로 상위 10개와, 그 밖에 언급된 기타 중 잡아 볼 수 있는 것.
+ * 상위 10개는 치수를 몰라도 빼지 않는다. 언급 수를 못 받았으면 표에서 잡아 볼 수 있는 기타를 준다.
  */
 export function mergeGuitars(
   entities: EntityMentions[],
   catalog: CatalogEntry[] = CATALOG,
 ): Guitar[] {
-  const linked = new Set<CatalogEntry>()
-  const mentioned = entities.map((entity): Guitar => {
+  const bySlug = new Map<string, Guitar>()
+  for (const entity of entities) {
+    if (entity.mentions === 0) continue
     const mentions = { count: entity.mentions, trials: entity.trials }
     const entry = linkToCatalog(entity, catalog)?.entry
-    // 같은 기타가 두 이름으로 오면 많이 언급된 쪽만 표에 연결한다. 두 수를 더하면 한 답변을 두 번 셀 수 있다.
-    if (!entry || linked.has(entry)) {
-      return { ...UNKNOWN, slug: entity.slug ?? entity.id, name: entity.name, mentions }
-    }
-    linked.add(entry)
-    return { ...fromCatalog(entry), mentions }
-  })
-  const rest = catalog
-    .filter((entry) => !linked.has(entry))
-    .map(fromCatalog)
-    .filter(isPlayable)
-  return [...mentioned, ...rest]
+    const guitar = entry
+      ? { ...fromCatalog(entry), mentions }
+      : { ...UNKNOWN, slug: entity.slug ?? entity.id, name: entity.name, mentions }
+    // 한 답변에 같은 기타의 두 이름이 함께 나올 수 있어서, 더하면 두 번 센다. 가장 큰 수 하나만 쓴다.
+    const seen = bySlug.get(guitar.slug)?.mentions?.count ?? 0
+    if (mentions.count > seen) bySlug.set(guitar.slug, guitar)
+  }
+  if (bySlug.size === 0) return catalog.map(fromCatalog).filter(isPlayable)
+
+  const count = (guitar: Guitar) => guitar.mentions?.count ?? 0
+  return [...bySlug.values()]
+    .sort((a, b) => count(b) - count(a))
+    .filter((guitar, i) => i < TOP || isPlayable(guitar))
 }
 
 const UNKNOWN = { shape: null, nutMm: null, scaleMm: null, sourceUrl: null }

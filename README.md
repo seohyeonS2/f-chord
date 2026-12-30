@@ -37,7 +37,7 @@ GenRank API는 `packages/core/src/genrank.ts`에서만 부르고, 이 함수는 
 
 ## 데이터 출처
 
-- **언급 수:** 출처: GenRank.com, [입문용 통기타 질문](https://www.genrank.com/ko-kr/q/music-best-general-4). 최근 4주 동안 AI 답변에 기타가 나온 수를 모델별로 받아 더한 값입니다. GenRank가 매긴 순위가 아닙니다.
+- **언급 수:** 출처: GenRank.com, [입문용 통기타 질문](https://www.genrank.com/ko-kr/q/music-best-general-4). 최근 4주 동안 AI 답변에 기타가 나온 수를 모델별로 받아 더한 값입니다. GenRank가 매긴 순위가 아닙니다. 같은 기타가 여러 이름으로 나뉘어 있으면 가장 큰 수 하나만 씁니다. 더하면 두 이름이 함께 나온 답변을 두 번 세기 때문입니다.
 - **기타 치수:** 기타마다 출처 링크와 메모를 `packages/core/src/catalog.ts`에 적었습니다. 출처를 못 찾은 치수는 비워 두고 화면에 "치수 확인 중"으로 표시합니다. n번 프렛까지의 거리는 `줄 길이 × (1 − 2^(−n/12))`로 계산합니다.
 
 ## 쓴 도구와 AI가 한 일

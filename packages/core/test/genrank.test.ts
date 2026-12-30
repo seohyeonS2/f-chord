@@ -8,13 +8,13 @@ const reply = (body: unknown, init?: ResponseInit) =>
 test('모델별 언급 수와 답변 수를 더하고 언급 수 순으로 놓는다', () => {
   const table = parseResults(fake)
   expect(table).toMatchObject({ fromWeek: '2000-01-02', toWeek: '2000-01-23' })
-  expect(table.entities[0]).toMatchObject({ name: 'AD810', mentions: 17, trials: 24 })
+  expect(table.entities[0]).toMatchObject({ name: '콜트 AD810', mentions: 17, trials: 24 })
   const counts = table.entities.map((entity) => entity.mentions)
   expect(counts).toEqual(counts.toSorted((a, b) => b - a))
 })
 
 test('한 모델의 칸이 없어도 분모는 줄지 않는다', () => {
-  const mini = parseResults(fake).entities.find((entity) => entity.name === 'AD미니S')
+  const mini = parseResults(fake).entities.find((entity) => entity.name === 'Cort AD Mini S')
   expect(mini).toMatchObject({ mentions: 2, trials: 24 })
 })
 
