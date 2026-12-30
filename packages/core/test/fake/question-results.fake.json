@@ -233,13 +233,13 @@
   "entities": [
     {
       "id": "00000000-0000-4000-8000-000000000008",
-      "slug": "fake-8",
-      "name": "AD미니S"
+      "slug": "cort-ad-mini-s",
+      "name": "Cort AD Mini S"
     },
     {
       "id": "00000000-0000-4000-8000-000000000007",
-      "slug": "fake-7",
-      "name": "콜트 Earth100"
+      "slug": "earth-100",
+      "name": "Earth 100"
     },
     {
       "id": "00000000-0000-4000-8000-000000000006",
@@ -248,28 +248,28 @@
     },
     {
       "id": "00000000-0000-4000-8000-000000000005",
-      "slug": "fake-5",
-      "name": "고퍼우드 i110"
+      "slug": "gopherwood-i110",
+      "name": "Gopherwood i110"
     },
     {
       "id": "00000000-0000-4000-8000-000000000004",
-      "slug": "fake-4",
-      "name": "헥스 F100"
+      "slug": "hex-f100-acoustic-guitar",
+      "name": "Hex F100 acoustic guitar"
     },
     {
       "id": "00000000-0000-4000-8000-000000000003",
-      "slug": "fake-3",
-      "name": "고퍼우드 G110"
+      "slug": "gopherwood-g110-acoustic-guitar",
+      "name": "Gopherwood G110 acoustic guitar"
     },
     {
       "id": "00000000-0000-4000-8000-000000000002",
-      "slug": "fake-2",
-      "name": "야마하 F310"
+      "slug": "yamaha-f310",
+      "name": "Yamaha F310"
     },
     {
       "id": "00000000-0000-4000-8000-000000000001",
       "slug": "fake-1",
-      "name": "AD810"
+      "name": "콜트 AD810"
     }
   ],
   "meta": {
