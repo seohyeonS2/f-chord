@@ -11,6 +11,8 @@ import type { ComponentProps } from 'react'
 
 const RED = '#d6311b'
 const BLACK = '#141212'
+/** 화면이 지판보다 길면 그 아래로 이어 그리는 길이. 넘친 부분은 .play가 자른다. */
+const BEYOND_MM = 150
 const STRING_WIDTH_MM = [1.3, 1.1, 0.85, 0.65, 0.45, 0.35]
 
 type Props = ComponentProps<'svg'> & {
@@ -26,7 +28,8 @@ export function Fretboard({ neck, chord, pressed, pxPerMm, ...events }: Props) {
   const height = length + top
   const center = width / 2
   const nut = neckHalfWidth(neck, 0)
-  const end = neckHalfWidth(neck, length)
+  const bottom = length + BEYOND_MM
+  const end = neckHalfWidth(neck, bottom)
 
   return (
     <svg
@@ -38,7 +41,7 @@ export function Fretboard({ neck, chord, pressed, pxPerMm, ...events }: Props) {
       {...events}
     >
       <path
-        d={`M${center - nut} 0H${center + nut}V${top}L${center + end} ${height}H${center - end}L${center - nut} ${top}Z`}
+        d={`M${center - nut} 0H${center + nut}V${top}L${center + end} ${top + bottom}H${center - end}L${center - nut} ${top}Z`}
         fill={RED}
       />
       <rect
@@ -50,7 +53,7 @@ export function Fretboard({ neck, chord, pressed, pxPerMm, ...events }: Props) {
         stroke={BLACK}
         strokeWidth=".7"
       />
-      {[1, 2, 3].map((fret) => {
+      {[1, 2, 3, 4, 5, 6, 7].map((fret) => {
         const y = fretDistanceMm(neck.scaleMm, fret)
         const half = neckHalfWidth(neck, y)
         return (
@@ -70,8 +73,8 @@ export function Fretboard({ neck, chord, pressed, pxPerMm, ...events }: Props) {
           className="sl"
           x1={stringX(neck, string, 0)}
           y1={top - 3}
-          x2={stringX(neck, string, length)}
-          y2={height}
+          x2={stringX(neck, string, bottom)}
+          y2={top + bottom}
           stroke="#fff"
           strokeWidth={strokeWidth}
           opacity={string < chord.firstString ? 0.35 : 1}

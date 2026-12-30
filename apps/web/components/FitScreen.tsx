@@ -80,11 +80,11 @@ export function FitScreen({ pxPerMm, onFit, onSkip }: Props) {
           onKeyDown={nudge}
         />
       </div>
-      <button className="cta" onClick={() => onFit(cardPx / CARD_WIDTH_MM)}>
-        맞췄어요
-      </button>
       <button className="txt" onClick={onSkip}>
         카드가 없어요
+      </button>
+      <button className="cta" onClick={() => onFit(cardPx / CARD_WIDTH_MM)}>
+        맞췄어요
       </button>
     </section>
   )
