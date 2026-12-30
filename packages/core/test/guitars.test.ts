@@ -6,6 +6,7 @@ import {
   linkToCatalog,
   mergeGuitars,
   thirdFretMm,
+  unlinkedGuitars,
   type EntityMentions,
 } from '../src/index.ts'
 
@@ -23,9 +24,9 @@ const find = (slug: string) => {
 }
 
 // 2026-12-27 주 응답의 slug와 이름을 언급 수 순서대로. 언급 수는 순서만 살린 지어낸 값이다.
-// 콜트 AD810과 콜트 AF510은 slug를 아직 못 봤다.
+// 콜트 AF510은 배포 화면에 slug가 드러나지 않아 이름만 안다.
 const REAL_NAMES: [string | null, string][] = [
-  [null, '콜트 AD810'],
+  ['ad810', 'AD810'],
   ['yamaha-f310', 'Yamaha F310'],
   ['gopherwood-g110-acoustic-guitar', 'Gopherwood G110 acoustic guitar'],
   ['hex-f100-acoustic-guitar', 'Hex F100 acoustic guitar'],
@@ -72,9 +73,31 @@ test('다른 모델이거나 애매한 이름은 묶지 않는다', () => {
   expect(linkToCatalog({ slug: 'cort-g110', name: 'Cort G110' })).toBeNull()
 })
 
-test('아직 이름으로만 연결되는 기타 (slug를 알게 되면 옮기고 여기서 지운다)', () => {
+test('slug를 못 본 콜트 AF510은 이름으로도, slug 후보로도 연결된다', () => {
   const byName = REAL.filter((e) => linkToCatalog(e)?.by === 'name').map((e) => e.name)
-  expect(byName).toEqual(['콜트 AD810', '콜트 AF510'])
+  expect(byName).toEqual(['콜트 AF510'])
+  for (const slug of ['af510', '콜트-af510', 'cort-af510']) {
+    expect(linkToCatalog({ slug, name: '?' })?.entry.slug, slug).toBe('cort-af510')
+  }
+})
+
+test('실제 slug가 모두 바뀌어도 이름으로 연결된다', () => {
+  const renamed = REAL.map((e) => ({ ...e, slug: `new-${e.slug}` }))
+  for (const [i, e] of REAL.entries()) {
+    expect(linkToCatalog(renamed[i]!)?.entry, e.name).toBe(linkToCatalog(e)?.entry)
+  }
+})
+
+test('이름이 비슷한 다른 모델은 연결하지 않는다', () => {
+  for (const name of ['AD810 OP Slim', 'AD81', 'AF510M', 'G110', 'Hex F100 Slim', 'i110S']) {
+    expect(linkToCatalog({ slug: name.toLowerCase(), name }), name).toBeNull()
+  }
+})
+
+test('상위 기타가 치수 표와 안 이어지면 알려 준다', () => {
+  expect(unlinkedGuitars(REAL)).toEqual([])
+  const broken = [entity('new-one', 'New One', 99), ...REAL]
+  expect(unlinkedGuitars(broken).map((g) => g.slug)).toEqual(['new-one'])
 })
 
 test('묶인 기타의 언급 수는 더하지 않고 가장 큰 수를 쓴다', () => {
@@ -91,14 +114,15 @@ test('언급이 없는 기타는 응답에 있어도 빠진다', () => {
   expect(guitars.map((g) => g.slug)).toEqual(['yamaha-f310'])
 })
 
-test('치수가 있으면 출처도 있고, 주소와 연결할 slug는 겹치지 않는다', () => {
+test('치수가 있으면 출처도 있고, 연결할 slug와 이름은 겹치지 않는다', () => {
   for (const entry of CATALOG) {
     expect(entry.nutMm === null, entry.slug).toBe(entry.scaleMm === null)
     if (entry.scaleMm !== null) expect(entry.sourceUrl, entry.slug).toMatch(/^https:/)
   }
-  const links = CATALOG.flatMap((entry) => entry.genrankSlugs)
-  expect(new Set(links).size).toBe(links.length)
-  expect(new Set(CATALOG.map((entry) => entry.slug)).size).toBe(CATALOG.length)
+  const slugs = CATALOG.flatMap((entry) => [entry.slug, ...entry.genrankSlugs])
+  const names = CATALOG.flatMap((entry) => entry.genrankNames.map((name) => name.toLowerCase()))
+  expect(new Set(slugs).size).toBe(slugs.length)
+  expect(new Set(names).size).toBe(names.length)
 })
 
 test('응답이 없으면 치수를 아는 기타만, 언급 수 없이', () => {

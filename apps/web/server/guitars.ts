@@ -3,6 +3,7 @@ import {
   fetchMentions,
   mergeGuitars,
   parseResults,
+  unlinkedGuitars,
   withBackoff,
   type GenrankFailure,
   type Guitar,
@@ -21,11 +22,17 @@ export type GuitarList = {
 const HOUR = 60 * 60
 
 // 성공한 값은 6시간 동안 다시 쓴다(하루 4번쯤 호출). 새로 받다가 실패하면 unstable_cache가 마지막 값을 돌려준다.
-const loadMentions = unstable_cache(
-  withBackoff(() => fetchMentions({ apiKey: process.env.GENRANK_API_KEY }), HOUR),
-  ['genrank-mentions'],
-  { revalidate: 6 * HOUR },
-)
+const loadMentions = unstable_cache(withBackoff(fetchAndCheck, HOUR), ['genrank-mentions'], {
+  revalidate: 6 * HOUR,
+})
+
+async function fetchAndCheck(): Promise<MentionTable> {
+  const table = await fetchMentions({ apiKey: process.env.GENRANK_API_KEY })
+  for (const { name, slug, mentions } of unlinkedGuitars(table.entities)) {
+    console.warn(`치수 표에 없는 상위 기타: ${name}, slug=${slug}, 언급 ${mentions?.count}`)
+  }
+  return table
+}
 
 const NOTICE: Record<GenrankFailure, string> = {
   'no-key': '언급 수는 준비 중이에요.',

@@ -5,10 +5,10 @@ export type CatalogEntry = {
   slug: string
   /** 화면에 쓰는 이름. GenRank의 영문 이름도 이것으로 통일한다. */
   name: string
-  /** 같은 모델을 가리키는 GenRank slug. 확실히 같은 모델만 넣는다. */
+  /** 같은 모델을 가리키는 GenRank slug. 확실히 같은 모델만 넣는다. 위의 slug는 적지 않아도 연결된다. */
   genrankSlugs: string[]
-  /** slug를 아직 못 본 이름. 글자가 정확히 같을 때만 연결한다. slug를 알게 되면 옮긴다. */
-  genrankName: string | null
+  /** slug가 바뀌었을 때 쓰는 GenRank 이름. 대소문자만 빼고 글자가 정확히 같아야 연결한다. */
+  genrankNames: string[]
   shape: BodyShape | null
   /** 치수는 출처 페이지에서 그 모델의 숫자를 본 것만. 못 찾았으면 null. */
   nutMm: number | null
@@ -21,8 +21,8 @@ export const CATALOG: CatalogEntry[] = [
   {
     slug: 'cort-ad810',
     name: '콜트 AD810',
-    genrankSlugs: [],
-    genrankName: '콜트 AD810',
+    genrankSlugs: ['ad810', '콜트-ad810'],
+    genrankNames: ['AD810', '콜트 AD810', 'Cort AD810'],
     shape: 'dreadnought',
     nutMm: 43,
     scaleMm: 648,
@@ -32,8 +32,8 @@ export const CATALOG: CatalogEntry[] = [
   {
     slug: 'yamaha-f310',
     name: '야마하 F310',
-    genrankSlugs: ['yamaha-f310'],
-    genrankName: null,
+    genrankSlugs: [],
+    genrankNames: ['Yamaha F310', '야마하 F310'],
     shape: 'dreadnought',
     nutMm: 43,
     scaleMm: 634,
@@ -44,8 +44,8 @@ export const CATALOG: CatalogEntry[] = [
   {
     slug: 'gopherwood-g110',
     name: '고퍼우드 G110',
-    genrankSlugs: ['gopherwood-g110-acoustic-guitar', 'gopherwood-g110'],
-    genrankName: null,
+    genrankSlugs: ['gopherwood-g110-acoustic-guitar'],
+    genrankNames: ['Gopherwood G110 acoustic guitar', 'Gopherwood G110', '고퍼우드 G110'],
     shape: 'orchestra',
     nutMm: 43,
     scaleMm: 648,
@@ -55,8 +55,8 @@ export const CATALOG: CatalogEntry[] = [
   {
     slug: 'hex-f100',
     name: '헥스 F100',
-    genrankSlugs: ['hex-f100-acoustic-guitar', 'hex-f100', 'hex-f100m'],
-    genrankName: null,
+    genrankSlugs: ['hex-f100-acoustic-guitar', 'hex-f100m'],
+    genrankNames: ['Hex F100 acoustic guitar', 'Hex F100', 'Hex F100M', '헥스 F100'],
     shape: 'orchestra',
     nutMm: 44,
     scaleMm: 648,
@@ -67,7 +67,7 @@ export const CATALOG: CatalogEntry[] = [
     slug: 'hex-f70-m-bt',
     name: '헥스 F70 M/BT',
     genrankSlugs: ['헥스-f70-m-bt'],
-    genrankName: null,
+    genrankNames: ['헥스 F70 M/BT', 'Hex F70 M/BT'],
     shape: 'orchestra',
     nutMm: 44,
     scaleMm: 648,
@@ -79,7 +79,7 @@ export const CATALOG: CatalogEntry[] = [
     slug: 'cort-earth100',
     name: '콜트 Earth100',
     genrankSlugs: ['earth-100', '콜트-어스100'],
-    genrankName: null,
+    genrankNames: ['Earth 100', '콜트 어스100', '콜트 Earth100'],
     shape: 'dreadnought',
     nutMm: 43,
     scaleMm: 643,
@@ -89,8 +89,8 @@ export const CATALOG: CatalogEntry[] = [
   {
     slug: 'gopherwood-i110',
     name: '고퍼우드 i110',
-    genrankSlugs: ['gopherwood-i110'],
-    genrankName: null,
+    genrankSlugs: [],
+    genrankNames: ['Gopherwood i110', '고퍼우드 i110'],
     shape: 'orchestra',
     nutMm: 43,
     scaleMm: 648,
@@ -101,7 +101,7 @@ export const CATALOG: CatalogEntry[] = [
     slug: 'cort-ad880ce',
     name: '콜트 AD880CE',
     genrankSlugs: ['콜트-ad880ce'],
-    genrankName: null,
+    genrankNames: ['콜트 AD880CE', 'Cort AD880CE'],
     shape: 'dreadnought',
     nutMm: 43,
     scaleMm: 648,
@@ -112,7 +112,7 @@ export const CATALOG: CatalogEntry[] = [
     slug: 'swifthorse-bl281',
     name: '스위프트홀스 BL281',
     genrankSlugs: ['스위프트홀스-om-컷어웨이-bl281'],
-    genrankName: null,
+    genrankNames: ['스위프트홀스 OM 컷어웨이 BL281', '스위프트홀스 BL281'],
     shape: null,
     nutMm: null,
     scaleMm: null,
@@ -122,8 +122,8 @@ export const CATALOG: CatalogEntry[] = [
   {
     slug: 'cort-af510',
     name: '콜트 AF510',
-    genrankSlugs: ['cort-af510'],
-    genrankName: '콜트 AF510',
+    genrankSlugs: ['af510', '콜트-af510'],
+    genrankNames: ['콜트 AF510', 'Cort AF510', 'AF510'],
     shape: 'orchestra',
     nutMm: 43,
     scaleMm: 648,
@@ -134,7 +134,7 @@ export const CATALOG: CatalogEntry[] = [
     slug: 'cort-ad-mini',
     name: '콜트 AD 미니',
     genrankSlugs: ['cort-ad-mini-s'],
-    genrankName: null,
+    genrankNames: ['Cort AD Mini S', '콜트 AD 미니'],
     shape: 'mini',
     nutMm: 43,
     scaleMm: 578,

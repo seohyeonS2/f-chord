@@ -26,10 +26,13 @@ export function linkToCatalog(
   entity: Pick<EntityMentions, 'slug' | 'name'>,
   catalog: CatalogEntry[] = CATALOG,
 ): CatalogLink | null {
-  const { slug, name } = entity
-  const bySlug = catalog.find((entry) => slug !== null && entry.genrankSlugs.includes(slug))
+  const { slug } = entity
+  const name = entity.name.trim().toLowerCase()
+  const bySlug = catalog.find(
+    (entry) => slug !== null && (entry.slug === slug || entry.genrankSlugs.includes(slug)),
+  )
   if (bySlug) return { entry: bySlug, by: 'slug' }
-  const byName = catalog.find((entry) => entry.genrankName === name)
+  const byName = catalog.find((entry) => entry.genrankNames.some((n) => n.toLowerCase() === name))
   return byName ? { entry: byName, by: 'name' } : null
 }
 
@@ -61,6 +64,14 @@ export function mergeGuitars(
   return [...bySlug.values()]
     .sort((a, b) => count(b) - count(a))
     .filter((guitar, i) => i < TOP || isPlayable(guitar))
+}
+
+/** 화면에 나오지만 치수 표에 없는 기타. 연결이 끊겼을 때 로그로 알아채기 위한 것. */
+export function unlinkedGuitars(
+  entities: EntityMentions[],
+  catalog: CatalogEntry[] = CATALOG,
+): Guitar[] {
+  return mergeGuitars(entities, catalog).filter((g) => !catalog.some((e) => e.slug === g.slug))
 }
 
 const UNKNOWN = { shape: null, nutMm: null, scaleMm: null, sourceUrl: null }
