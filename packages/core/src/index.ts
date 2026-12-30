@@ -1,1 +1,5 @@
+export * from './catalog.ts'
+export * from './chord.ts'
 export * from './frets.ts'
+export * from './genrank.ts'
+export * from './guitars.ts'
