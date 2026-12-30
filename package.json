@@ -15,7 +15,7 @@
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "match-report": "pnpm --filter @f-chord/core match-report",
-    "check": "pnpm run \"/^(format:check|typecheck|test)$/\" && pnpm build"
+    "check": "pnpm run \"/^(format:check|typecheck|test)$/\" && pnpm build && node .claude/hooks/check.mjs passed"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
