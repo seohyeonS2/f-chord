@@ -1,0 +1,285 @@
+{
+  "_fake": "FAKE-GENRANK-RESPONSE: 문서의 모양만 따라 지어낸 값. 실제 측정 결과가 아님.",
+  "question": {
+    "id": "00000000-0000-4000-8000-000000000999",
+    "slug": "music-best-general-4",
+    "text": "(가짜) 입문용 통기타 추천해 줘",
+    "status": "active",
+    "replaced_by": null,
+    "region_id": null,
+    "intent": null,
+    "topic": null,
+    "categories": []
+  },
+  "week_start": "2000-01-23",
+  "methodology_version": "0.0",
+  "models": [
+    {
+      "model_id": "fake/model-a",
+      "name": "가짜 모델 A",
+      "provider": "fake",
+      "weight": 1,
+      "web_search": false,
+      "collection": "api"
+    },
+    {
+      "model_id": "fake/model-b",
+      "name": "가짜 모델 B",
+      "provider": "fake",
+      "weight": 1,
+      "web_search": false,
+      "collection": "api"
+    },
+    {
+      "model_id": "fake/model-c",
+      "name": "가짜 모델 C",
+      "provider": "fake",
+      "weight": 1,
+      "web_search": false,
+      "collection": "api"
+    }
+  ],
+  "responses": [],
+  "cells_4w": {
+    "from_week": "2000-01-02",
+    "to_week": "2000-01-23",
+    "cells": [
+      {
+        "model_id": "fake/model-a",
+        "trials": 8,
+        "mentions": 5,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "model_id": "fake/model-b",
+        "trials": 8,
+        "mentions": 6,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "model_id": "fake/model-c",
+        "trials": 8,
+        "mentions": 6,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "model_id": "fake/model-a",
+        "trials": 8,
+        "mentions": 5,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000002"
+      },
+      {
+        "model_id": "fake/model-b",
+        "trials": 8,
+        "mentions": 5,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000002"
+      },
+      {
+        "model_id": "fake/model-c",
+        "trials": 8,
+        "mentions": 5,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000002"
+      },
+      {
+        "model_id": "fake/model-a",
+        "trials": 8,
+        "mentions": 4,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000003"
+      },
+      {
+        "model_id": "fake/model-b",
+        "trials": 8,
+        "mentions": 4,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000003"
+      },
+      {
+        "model_id": "fake/model-c",
+        "trials": 8,
+        "mentions": 4,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000003"
+      },
+      {
+        "model_id": "fake/model-a",
+        "trials": 8,
+        "mentions": 3,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000004"
+      },
+      {
+        "model_id": "fake/model-b",
+        "trials": 8,
+        "mentions": 4,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000004"
+      },
+      {
+        "model_id": "fake/model-c",
+        "trials": 8,
+        "mentions": 3,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000004"
+      },
+      {
+        "model_id": "fake/model-a",
+        "trials": 8,
+        "mentions": 3,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000005"
+      },
+      {
+        "model_id": "fake/model-b",
+        "trials": 8,
+        "mentions": 3,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000005"
+      },
+      {
+        "model_id": "fake/model-c",
+        "trials": 8,
+        "mentions": 3,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000005"
+      },
+      {
+        "model_id": "fake/model-a",
+        "trials": 8,
+        "mentions": 2,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000006"
+      },
+      {
+        "model_id": "fake/model-b",
+        "trials": 8,
+        "mentions": 3,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000006"
+      },
+      {
+        "model_id": "fake/model-c",
+        "trials": 8,
+        "mentions": 2,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000006"
+      },
+      {
+        "model_id": "fake/model-a",
+        "trials": 8,
+        "mentions": 1,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000007"
+      },
+      {
+        "model_id": "fake/model-b",
+        "trials": 8,
+        "mentions": 2,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000007"
+      },
+      {
+        "model_id": "fake/model-c",
+        "trials": 8,
+        "mentions": 1,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000007"
+      },
+      {
+        "model_id": "fake/model-b",
+        "trials": 8,
+        "mentions": 1,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000008"
+      },
+      {
+        "model_id": "fake/model-c",
+        "trials": 8,
+        "mentions": 1,
+        "mean_rank": 2.5,
+        "cited": null,
+        "entity_id": "00000000-0000-4000-8000-000000000008"
+      }
+    ]
+  },
+  "entities": [
+    {
+      "id": "00000000-0000-4000-8000-000000000008",
+      "slug": "fake-8",
+      "name": "AD미니S"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000007",
+      "slug": "fake-7",
+      "name": "콜트 Earth100"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "slug": "fake-6",
+      "name": "없는 기타 X1"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "slug": "fake-5",
+      "name": "고퍼우드 i110"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "slug": "fake-4",
+      "name": "헥스 F100"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "slug": "fake-3",
+      "name": "고퍼우드 G110"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "slug": "fake-2",
+      "name": "야마하 F310"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "slug": "fake-1",
+      "name": "AD810"
+    }
+  ],
+  "meta": {
+    "api_version": "v2",
+    "language": "ko",
+    "scope": "national",
+    "region_id": null,
+    "methodology_version": "0.0",
+    "week_start": "2000-01-23",
+    "measured_at": null,
+    "generated_at": "2000-01-23T00:00:00Z"
+  }
+}
