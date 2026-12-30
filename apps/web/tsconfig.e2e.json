@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    ".next-e2e/no-key/types/**/*.ts",
+    ".next-e2e/no-key/dev/types/**/*.ts",
+    ".next-e2e/mentions/types/**/*.ts",
+    ".next-e2e/mentions/dev/types/**/*.ts"
+  ]
+}
