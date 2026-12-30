@@ -84,6 +84,20 @@ export function pressPlace(neck: Neck, press: Press): { x1: number; x2: number; 
   return { x1: stringX(neck, press.fromString, y), x2: stringX(neck, press.toString, y), y }
 }
 
+/** 엄지나 화면 끝 막대에 가리지 않게 마지막 동그라미 아래에 남기는 길이 */
+const ROOM_BELOW_MM = 5
+
+/**
+ * 짧은 화면에서 지판을 위로 밀 길이(mm). 크기는 줄이지 않는다.
+ * 마지막 동그라미까지 보일 만큼만 밀고, 첫 동그라미가 위로 나가게 밀지는 않는다.
+ */
+export function neckShiftMm(neck: Neck, chord: Chord, visibleMm: number): number {
+  const places = chord.presses.map((press) => neck.top + pressPlace(neck, press).y)
+  const first = Math.min(...places) - PRESS_RADIUS_MM - 1
+  const last = Math.max(...places) + PRESS_RADIUS_MM + 1
+  return Math.min(first, Math.max(0, last + ROOM_BELOW_MM - visibleMm))
+}
+
 /** 표시를 정확히 누르지 않아도 같은 칸, 같은 줄이면 누른 것으로 본다. */
 export function isPressing(neck: Neck, press: Press, point: Point): boolean {
   return (

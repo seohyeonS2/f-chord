@@ -310,6 +310,13 @@ h2,
   min-height: 100dvh;
   overflow: hidden;
 }
+/* 화면보다 긴 지판 끝은 자른다. 스크롤되면 옆 버튼이 밀려난다. 가로로 돌린 폰은 스크롤로 3번 칸을 본다. */
+@media (min-height: 500px) {
+  .play {
+    height: 100vh;
+    height: 100dvh;
+  }
+}
 .side {
   height: 100vh;
   height: 100dvh;
@@ -323,8 +330,12 @@ h2,
   line-height: 1.1;
   margin: 0 0 6px;
 }
+/* 폰마다 지판 옆에 남는 폭이 다르다. 지판에 가리지 않게 그 폭에 맞춘다. */
+.play > .side {
+  container-type: inline-size;
+}
 .sec {
-  font-size: 62px;
+  font-size: min(62px, 80cqw);
   line-height: 1;
   letter-spacing: -0.03em;
   margin: 10px 0 0;
