@@ -24,6 +24,15 @@ for (const { name, width, height, pxPerMm } of PHONES) {
 
     await startWith(page, pxPerMm)
     await expectAllVisible(page, 3)
+    const seconds = await page.locator('.sec').evaluate((element) => {
+      const text = document.createRange()
+      text.selectNodeContents(element)
+      return text.getBoundingClientRect().right
+    })
+    expect(seconds, '초가 지판에 가린다').toBeLessThan(
+      (await page.locator('.neck').boundingBox())!.x,
+    )
+
     // 화면이 짧아도 지판은 줄지 않는다: AD810의 3번 칸 103.1mm에 위아래 13mm
     const box = (await page.locator('.neck').boundingBox())!
     expect(Math.abs(box.height / pxPerMm - 116.1)).toBeLessThan(0.1)
