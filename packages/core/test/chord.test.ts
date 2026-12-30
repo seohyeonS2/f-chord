@@ -6,6 +6,7 @@ import {
   holdSecondsLeft,
   isPressing,
   neckOf,
+  neckShiftMm,
   nextHoldStart,
   pressPlace,
   pressedList,
@@ -58,4 +59,17 @@ test('다 누르면 F 화음이 난다', () => {
   expect(chordNotes(F_CHORD.full, [true, true, true, true])).toEqual([41, 48, 53, 57, 60, 65])
   expect(chordNotes(F_CHORD.easy, [true, true, true])).toEqual([53, 57, 60, 65])
   expect(chordNotes(F_CHORD.easy, [false, false, false])).toEqual([50, 55, 59, 64])
+})
+
+test('짧은 화면에서만 마지막 동그라미가 보일 만큼 지판을 민다', () => {
+  for (const chord of Object.values(F_CHORD)) {
+    expect(neckShiftMm(neck, chord, 140)).toBe(0)
+    const shift = neckShiftMm(neck, chord, 86)
+    const last = Math.max(...chord.presses.map((press) => pressPlace(neck, press).y))
+    const first = Math.min(...chord.presses.map((press) => pressPlace(neck, press).y))
+    expect(neck.top + last + 5 - shift).toBeLessThan(86)
+    expect(neck.top + first - 5 - shift).toBeGreaterThan(0)
+    // 아무리 짧아도 첫 동그라미는 남긴다.
+    expect(neck.top + first - 5 - neckShiftMm(neck, chord, 40)).toBeGreaterThan(0)
+  }
 })

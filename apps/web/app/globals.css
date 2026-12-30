@@ -323,8 +323,12 @@ h2,
   line-height: 1.1;
   margin: 0 0 6px;
 }
+/* 폰마다 지판 옆에 남는 폭이 다르다. 지판에 가리지 않게 그 폭에 맞춘다. */
+.play > .side {
+  container-type: inline-size;
+}
 .sec {
-  font-size: 62px;
+  font-size: min(62px, 80cqw);
   line-height: 1;
   letter-spacing: -0.03em;
   margin: 10px 0 0;

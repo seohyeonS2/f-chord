@@ -5,6 +5,7 @@ import {
   holdSecondsLeft,
   isPressing,
   neckOf,
+  neckShiftMm,
   nextHoldStart,
   pressedList,
   type ChordMode,
@@ -36,7 +37,18 @@ export function PlayScreen(props: Props) {
   const holdStart = useRef<number | null>(null)
   const [pressed, setPressed] = useState(() => chord.presses.map(() => false))
   const [secondsLeft, setSecondsLeft] = useState(HOLD_SECONDS)
+  const [visiblePx, setVisiblePx] = useState(() => innerHeight)
   const allPressed = pressed.every(Boolean)
+  const shiftPx = neckShiftMm(neck, chord, visiblePx / pxPerMm) * pxPerMm
+
+  // 주소창이 접히고 펴지면 보이는 높이가 바뀐다. 누르는 중에는 지판이 움직이지 않게 뗀 뒤에 맞춘다.
+  const fitHeight = () => {
+    if (fingers.current.size === 0 && pins.current.size === 0) setVisiblePx(innerHeight)
+  }
+  useEffect(() => {
+    addEventListener('resize', fitHeight)
+    return () => removeEventListener('resize', fitHeight)
+  }, [])
 
   const update = () => {
     const next = pressedList(neck, chord, fingers.current.values(), pins.current)
@@ -70,7 +82,9 @@ export function PlayScreen(props: Props) {
     update()
   }
   const lift = (event: PointerEvent) => {
-    if (fingers.current.delete(event.pointerId)) update()
+    if (!fingers.current.delete(event.pointerId)) return
+    update()
+    fitHeight()
   }
 
   // 손가락이 거의 같이 닿으면 한 번만 울리게 조금 기다린다.
@@ -127,7 +141,7 @@ export function PlayScreen(props: Props) {
           </button>
         </div>
       </div>
-      <div ref={board}>
+      <div ref={board} style={{ marginTop: -shiftPx }}>
         <Fretboard
           neck={neck}
           chord={chord}
