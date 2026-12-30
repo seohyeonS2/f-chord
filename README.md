@@ -19,6 +19,7 @@ pnpm dev
 - `apps/web/.env.local`의 `GENRANK_API_KEY`에 [GenRank 키](https://www.genrank.com/api-key)를 넣습니다. 키가 없어도 앱은 돌아가고, 언급 수만 빠집니다. 배포한 곳에도 같은 이름의 환경 변수로 넣습니다.
 - 키 없이 언급 수 화면을 보려면 `GENRANK_FAKE=1`을 넣습니다. `pnpm dev`에서만 켜지는 가짜 숫자입니다.
 - `pnpm check`: 형식, 타입, 테스트, 빌드를 한 번에 확인합니다.
+- `pnpm test:e2e`: 휴대폰 폭 브라우저로 처음부터 끝까지 눌러 봅니다. 1분쯤 걸리고, 처음 한 번은 시험용 크롬을 내려받습니다.
 - `pnpm match-report`: 실제 응답의 기타가 치수 표와 어떻게 연결됐는지 보여 줍니다(API 1번 호출).
 
 ## 구조
