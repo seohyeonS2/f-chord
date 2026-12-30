@@ -24,6 +24,7 @@ for (const { name, width, height, pxPerMm } of PHONES) {
 
     await startWith(page, pxPerMm)
     await expectAllVisible(page, 3)
+    await expectButtonsVisible(page)
     const seconds = await page.locator('.sec').evaluate((element) => {
       const text = document.createRange()
       text.selectNodeContents(element)
@@ -40,6 +41,7 @@ for (const { name, width, height, pxPerMm } of PHONES) {
     await page.getByRole('button', { name: '여섯 줄 다 잡기' }).click()
 
     await expectAllVisible(page, 4)
+    await expectButtonsVisible(page)
     await holdAll(page, 4)
     await expect(page.getByRole('heading', { name: '손이 닿아요' })).toBeVisible()
   })
@@ -96,4 +98,13 @@ async function expectAllVisible(page: Page, count: number) {
     expect(box.y).toBeGreaterThanOrEqual(0)
     expect(box.y + box.height).toBeLessThanOrEqual(height)
   }
+}
+
+/** 옆 버튼이 모두 화면 안에 있고, 화면이 밀려서 사라지지도 않는다. */
+async function expectButtonsVisible(page: Page) {
+  for (const name of ['안 닿아요', '크기', '다른 기타']) {
+    await expect(page.getByRole('button', { name })).toBeInViewport({ ratio: 1 })
+  }
+  const extra = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
+  expect(extra, '세로로 밀린다').toBeLessThanOrEqual(0)
 }
